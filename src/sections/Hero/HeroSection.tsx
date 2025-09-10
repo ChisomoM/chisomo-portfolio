@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from '../../components/ui';
+import { CVDownloadButton } from '../../components/domain';
 import { siteData } from '../../data/site';
 
 export const HeroSection: React.FC = () => {
@@ -59,7 +59,7 @@ export const HeroSection: React.FC = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <Button
+            {/* <Button
               size="lg"
               variant="primary"
               onClick={() => scrollToSection('projects')}
@@ -79,15 +79,14 @@ export const HeroSection: React.FC = () => {
                   d="M17 8l4 4m0 0l-4 4m4-4H3"
                 />
               </svg>
-            </Button>
-            <Button
-              size="lg"
+            </Button> */}
+            <CVDownloadButton
+              cvPath={siteData.cvPath}
               variant="outline"
-              onClick={() => window.open(siteData.cvPath, '_blank')}
+              size="lg"
+              showFileSize={true}
               className="border border-slate-500 text-slate-300 hover:bg-slate-500 hover:text-white rounded-full px-8 py-3 font-semibold text-base transition-all duration-300 w-fit"
-            >
-              ⬇ Download CV
-            </Button>
+            />
           </div>
 
           {/* Social Links */}

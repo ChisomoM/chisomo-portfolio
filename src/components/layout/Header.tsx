@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container, Button } from '../ui';
+import { CVDownloadButton } from '../domain';
 import { siteData } from '../../data/site';
 
 export interface HeaderProps {
@@ -10,9 +11,9 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = 'home' }) => {
   const navItems = [
     { id: 'home', label: 'Home' },
     { id: 'services', label: 'Services' },
-    { id: 'projects', label: 'Our Works' },
-    { id: 'about', label: 'Reviews' },
-    { id: 'contact', label: 'Contact Us' },
+    { id: 'projects', label: 'My Work' },
+    // { id: 'about', label: 'Reviews' },
+    { id: 'contact', label: 'Contact' },
   ];
 
   const scrollToSection = (sectionId: string) => {
@@ -58,6 +59,14 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = 'home' }) => {
 
           {/* CTA Button */}
           <div className="flex items-center space-x-4">
+            <CVDownloadButton
+              cvPath={siteData.cvPath}
+              variant="ghost"
+              size="sm"
+              className="bg-gradient-to-r from-slate-600 to-slate-700 text-white hover:from-slate-700 hover:to-slate-800 px-4 py-2 rounded-full font-medium transition-all duration-300 shadow-lg shadow-slate-500/25 hover:shadow-slate-500/40"
+            >
+              <span>📄 CV</span>
+            </CVDownloadButton>
             <Button
               size="sm"
               onClick={() => scrollToSection('contact')}
