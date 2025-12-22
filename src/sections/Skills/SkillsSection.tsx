@@ -160,7 +160,7 @@ export const SkillsSection: React.FC = () => {
                 <div className="text-sm text-gray-400 font-medium">Soft Skills</div>
               </div>
               <div className="text-center p-6 bg-gradient-to-br from-green-500/10 to-green-600/5 rounded-2xl border border-green-500/20 hover:border-green-400/40 transition-all duration-300 hover:scale-105">
-                <div className="text-3xl font-bold bg-gradient-to-r from-green-400 to-green-300 bg-clip-text text-transparent mb-2">2+</div>
+                <div className="text-3xl font-bold bg-gradient-to-r from-green-400 to-green-300 bg-clip-text text-transparent mb-2">3+</div>
                 <div className="text-sm text-gray-400 font-medium">Years Exp.</div>
               </div>
             </div>

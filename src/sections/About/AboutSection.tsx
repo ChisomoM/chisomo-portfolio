@@ -14,11 +14,8 @@ export const AboutSection: React.FC = () => {
       </div>
       
       <Container>
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left side - Empty/minimal as per design */}
-          <div className="hidden lg:block">
-            {/* Intentionally minimal/empty to match the design */}
-          </div>
+        <div className="items-start">
+        
           
           {/* Right side - Content */}
           <div className="space-y-8">
@@ -30,10 +27,15 @@ export const AboutSection: React.FC = () => {
             {/* Main content */}
             <div className="space-y-">
               <p className="text-gray-300 text-lg leading-relaxed">
-                Welcome to my portfolio! I'm {siteData.name}, a passionate software developer 
-                dedicated to creating seamless and visually engaging digital experiences. With 
-                2 years of experience, I specialize in designing intuitive interfaces that enhance 
-                usability and user satisfaction.
+                Welcome to my portfolio! I'm {siteData.name}, a software developer with a strong focus on building modern 
+                applications using technologies like Flutter, React, and Golang. My 
+                expertise extends to database management with SQL, Firebase, Supabase 
+                and other backend services. While software development is my primary 
+                focus, my background in multimedia including content creation, graphic 
+                design, and video editing enhances my ability to create visually engaging 
+                and user-friendly applications. I am
+                committed to continuous learning and actively seek new challenges to 
+                expand my skills and stay up to date with emerging technologies in the field.
               </p>
               
               <p className="text-gray-300 text-lg leading-relaxed">

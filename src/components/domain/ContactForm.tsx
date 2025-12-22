@@ -1,69 +1,31 @@
-import React, { useState } from 'react';
-import { Button, Card } from '../ui';
+import React, { useEffect } from 'react';
+import { Card } from '../ui';
 import { siteData } from '../../data/site';
 
-interface FormData {
-  name: string;
-  email: string;
-  message: string;
+declare global {
+  interface Window {
+    jotformEmbedHandler?: (selector: string, url: string) => void;
+  }
 }
 
 export const ContactForm: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    message: '',
-  });
-  const [errors, setErrors] = useState<Partial<FormData>>({});
+  useEffect(() => {
+    // Load JotForm embed handler script
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js';
+    script.async = true;
+    document.body.appendChild(script);
 
-  const validateForm = (): boolean => {
-    const newErrors: Partial<FormData> = {};
+    script.onload = () => {
+      if (window.jotformEmbedHandler) {
+        window.jotformEmbedHandler("iframe[id='JotFormIFrame-253543995756070']", "https://form.jotform.com/");
+      }
+    };
 
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email';
-    }
-
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (validateForm()) {
-      // Create mailto link with form data
-      const subject = encodeURIComponent(`Portfolio Contact from ${formData.name}`);
-      const body = encodeURIComponent(
-        `Hi Chisomo,\n\n${formData.message}\n\nBest regards,\n${formData.name}\n${formData.email}`
-      );
-      const mailtoLink = `mailto:${siteData.email}?subject=${subject}&body=${body}`;
-      
-      window.location.href = mailtoLink;
-      
-      // Reset form
-      setFormData({ name: '', email: '', message: '' });
-      setErrors({});
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error when user starts typing
-    if (errors[name as keyof FormData]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-  };
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   return (
     <div className="grid lg:grid-cols-2 gap-12">
@@ -120,65 +82,17 @@ export const ContactForm: React.FC = () => {
 
       {/* Contact Form */}
       <Card className="p-8">
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-white mb-2">
-              Name *
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 bg-background border rounded-lg text-white placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors ${
-                errors.name ? 'border-red-500' : 'border-border'
-              }`}
-              placeholder="Your name"
-            />
-            {errors.name && <p className="mt-1 text-sm text-red-400">{errors.name}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
-              Email *
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 bg-background border rounded-lg text-white placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors ${
-                errors.email ? 'border-red-500' : 'border-border'
-              }`}
-              placeholder="your.email@example.com"
-            />
-            {errors.email && <p className="mt-1 text-sm text-red-400">{errors.email}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="message" className="block text-sm font-medium text-white mb-2">
-              Message *
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              rows={5}
-              className={`w-full px-4 py-3 bg-background border rounded-lg text-white placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors resize-none ${
-                errors.message ? 'border-red-500' : 'border-border'
-              }`}
-              placeholder="Tell me about your project or idea..."
-            />
-            {errors.message && <p className="mt-1 text-sm text-red-400">{errors.message}</p>}
-          </div>
-
-          <Button type="submit" className="w-full" size="lg">
-            Send Message
-          </Button>
-        </form>
+        <iframe
+          id="JotFormIFrame-253543995756070"
+          title="Contact Me"
+          onLoad={() => window.parent.scrollTo(0, 0)}
+          allowTransparency={true}
+          allow="geolocation; microphone; camera; fullscreen; payment"
+          src="https://form.jotform.com/253543995756070"
+          frameBorder="0"
+          style={{ minWidth: '100%', maxWidth: '100%', height: '539px', border: 'none' }}
+          scrolling="no"
+        />
       </Card>
     </div>
   );

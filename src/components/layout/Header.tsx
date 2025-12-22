@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Container, Button } from '../ui';
 import { CVDownloadButton } from '../domain';
 import { siteData } from '../../data/site';
@@ -8,8 +8,11 @@ export interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ activeSection = 'home' }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const navItems = [
     { id: 'home', label: 'Home' },
+    {id: 'about', label: 'About Me' },
     { id: 'services', label: 'Services' },
     { id: 'projects', label: 'My Work' },
     // { id: 'about', label: 'Reviews' },
@@ -21,6 +24,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = 'home' }) => {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+    setIsMobileMenuOpen(false); // Close mobile menu after navigation
   };
 
   return (
@@ -72,11 +76,15 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = 'home' }) => {
               onClick={() => scrollToSection('contact')}
               className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-600 hover:to-cyan-700 px-6 py-2 rounded-full font-medium transition-all duration-300 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40"
             >
-              Contact Us
+              Contact Me
             </Button>
             
             {/* Mobile Menu Button - placeholder for now */}
-            <button className="md:hidden p-2 text-gray-300 hover:text-white">
+            <button 
+              className="md:hidden p-2 text-gray-300 hover:text-white"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle mobile menu"
+            >
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -94,6 +102,48 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = 'home' }) => {
           </div>
         </div>
       </Container>
+
+      {/* Mobile Navigation Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-slate-800/95 backdrop-blur-md border-t border-slate-700">
+          <Container>
+            <nav className="py-4">
+              <div className="flex flex-col space-y-4">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`text-left text-sm font-medium transition-all duration-300 hover:text-cyan-400 py-2 px-4 rounded-lg hover:bg-slate-700/50 ${
+                      activeSection === item.id
+                        ? 'text-cyan-400 bg-slate-700/50'
+                        : 'text-gray-300'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+                <div className="flex flex-col space-y-3 pt-4 border-t border-slate-700">
+                  <CVDownloadButton
+                    cvPath={siteData.cvPath}
+                    variant="ghost"
+                    size="sm"
+                    className="bg-gradient-to-r from-slate-600 to-slate-700 text-white hover:from-slate-700 hover:to-slate-800 px-4 py-2 rounded-full font-medium transition-all duration-300 shadow-lg shadow-slate-500/25 hover:shadow-slate-500/40 w-full justify-center"
+                  >
+                    <span>📄 Download CV</span>
+                  </CVDownloadButton>
+                  <Button
+                    size="sm"
+                    onClick={() => scrollToSection('contact')}
+                    className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-600 hover:to-cyan-700 px-6 py-2 rounded-full font-medium transition-all duration-300 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 w-full justify-center"
+                  >
+                    Contact Me
+                  </Button>
+                </div>
+              </div>
+            </nav>
+          </Container>
+        </div>
+      )}
     </header>
   );
 };

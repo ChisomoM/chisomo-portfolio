@@ -54,7 +54,7 @@ export const HeroSection: React.FC = () => {
 
           {/* Bio */}
           <p className="text-base md:text-lg text-slate-400 max-w-2xl leading-relaxed">
-            {siteData.profile.slice(0, 150)}...
+            {siteData.profile}...
           </p>
 
           {/* CTA Buttons */}
@@ -114,17 +114,6 @@ export const HeroSection: React.FC = () => {
               </svg>
             </a>
             <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-14 h-14 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
-              aria-label="Twitter"
-            >
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-            </a>
-            <a
               href={`mailto:${siteData.email}`}
               className="w-14 h-14 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
               aria-label="Email"
@@ -134,9 +123,7 @@ export const HeroSection: React.FC = () => {
               </svg>
             </a>
           </div>
-
         </div>
-        
         {/* Scroll indicator - positioned at bottom center */}
         <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
           <button
