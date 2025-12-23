@@ -14,7 +14,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = 'home' }) => {
     { id: 'home', label: 'Home' },
     {id: 'about', label: 'About Me' },
     { id: 'services', label: 'Services' },
-    { id: 'projects', label: 'My Work' },
+    // { id: 'projects', label: 'My Work' },
     // { id: 'about', label: 'Reviews' },
     { id: 'contact', label: 'Contact' },
   ];

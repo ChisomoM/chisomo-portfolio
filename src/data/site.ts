@@ -5,7 +5,7 @@ export const siteData = {
   email: "kachizo95@gmail.com",
   phone: "+260-972-682-268",
   location: "Makeni, Lusaka, Zambia",
-  cvPath: "/Chisomo Mutale-CV-Main.pdf",
+  cvPath: "/Chisomo-Mutale-CV.pdf",
   
   profile: `I design and develop scalable digital products with a strong focus on usability, performance, and long term quality.`,
   
