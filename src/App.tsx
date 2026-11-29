@@ -1,12 +1,13 @@
 import { ThemeProvider } from './theme';
 import { AppShell } from './components/layout';
-import { 
-  HeroSection, 
-  AboutSection, 
-  SkillsSection,
-  ServicesSection, 
-  // ProjectsSection, 
-  ContactSection 
+import {
+  HeroSection,
+  ToolMarquee,
+  HelpSection,
+  ProjectsSection,
+  LeadershipSection,
+  ExperienceSection,
+  ContactSection,
 } from './sections';
 import './App.css';
 
@@ -15,14 +16,15 @@ function App() {
     <ThemeProvider defaultTheme="dark">
       <AppShell>
         <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ServicesSection />
-        {/* <ProjectsSection /> */}
+        <ToolMarquee />
+        <HelpSection />
+        <ProjectsSection />
+        <LeadershipSection />
+        <ExperienceSection />
         <ContactSection />
       </AppShell>
     </ThemeProvider>
   );
 }
 
-export default App
+export default App;

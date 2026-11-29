@@ -1,149 +1,104 @@
-import React, { useState } from 'react';
-import { Container, Button } from '../ui';
-import { CVDownloadButton } from '../domain';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 import { siteData } from '../../data/site';
+import { navLinks } from '../../data/portfolio';
+import { cn } from '../../lib/utils';
 
 export interface HeaderProps {
   activeSection?: string;
 }
 
-export const Header: React.FC<HeaderProps> = ({ activeSection = 'home' }) => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+export const Header: React.FC<HeaderProps> = ({ activeSection }) => {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navItems = [
-    { id: 'home', label: 'Home' },
-    {id: 'about', label: 'About Me' },
-    { id: 'services', label: 'Services' },
-    // { id: 'projects', label: 'My Work' },
-    // { id: 'about', label: 'Reviews' },
-    { id: 'contact', label: 'Contact' },
-  ];
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setIsMobileMenuOpen(false); // Close mobile menu after navigation
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-md">
-      <Container>
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <button
-            onClick={() => scrollToSection('home')}
-            className="flex items-center space-x-2 text-xl font-bold text-white hover:text-cyan-400 transition-colors"
-          >
-            <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-cyan-500/25">
-              {siteData.initials}
-            </div>
-          </button>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`text-sm font-medium transition-all duration-300 hover:text-cyan-400 relative ${
-                  activeSection === item.id
-                    ? 'text-cyan-400'
-                    : 'text-gray-300'
-                }`}
-              >
-                {item.label}
-                {activeSection === item.id && (
-                  <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-cyan-400 rounded-full"></div>
-                )}
-              </button>
-            ))}
-          </nav>
-
-          {/* CTA Button */}
-          <div className="flex items-center space-x-4">
-            <CVDownloadButton
-              cvPath={siteData.cvPath}
-              variant="ghost"
-              size="sm"
-              className="bg-gradient-to-r from-slate-600 to-slate-700 text-white hover:from-slate-700 hover:to-slate-800 px-4 py-2 rounded-full font-medium transition-all duration-300 shadow-lg shadow-slate-500/25 hover:shadow-slate-500/40"
-            >
-              <span>📄 CV</span>
-            </CVDownloadButton>
-            <Button
-              size="sm"
-              onClick={() => scrollToSection('contact')}
-              className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-600 hover:to-cyan-700 px-6 py-2 rounded-full font-medium transition-all duration-300 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40"
-            >
-              Contact Me
-            </Button>
-            
-            {/* Mobile Menu Button - placeholder for now */}
-            <button 
-              className="md:hidden p-2 text-gray-300 hover:text-white"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle mobile menu"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </Container>
-
-      {/* Mobile Navigation Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-slate-800/95 backdrop-blur-md border-t border-slate-700">
-          <Container>
-            <nav className="py-4">
-              <div className="flex flex-col space-y-4">
-                {navItems.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className={`text-left text-sm font-medium transition-all duration-300 hover:text-cyan-400 py-2 px-4 rounded-lg hover:bg-slate-700/50 ${
-                      activeSection === item.id
-                        ? 'text-cyan-400 bg-slate-700/50'
-                        : 'text-gray-300'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-                <div className="flex flex-col space-y-3 pt-4 border-t border-slate-700">
-                  <CVDownloadButton
-                    cvPath={siteData.cvPath}
-                    variant="ghost"
-                    size="sm"
-                    className="bg-gradient-to-r from-slate-600 to-slate-700 text-white hover:from-slate-700 hover:to-slate-800 px-4 py-2 rounded-full font-medium transition-all duration-300 shadow-lg shadow-slate-500/25 hover:shadow-slate-500/40 w-full justify-center"
-                  >
-                    <span>📄 Download CV</span>
-                  </CVDownloadButton>
-                  <Button
-                    size="sm"
-                    onClick={() => scrollToSection('contact')}
-                    className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-600 hover:to-cyan-700 px-6 py-2 rounded-full font-medium transition-all duration-300 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 w-full justify-center"
-                  >
-                    Contact Me
-                  </Button>
-                </div>
-              </div>
-            </nav>
-          </Container>
-        </div>
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        scrolled || open ? 'border-b border-white/10 bg-ink-950/85 backdrop-blur-lg' : 'bg-transparent',
       )}
+    >
+      <nav aria-label="Main" className="mx-auto flex max-w-page items-center justify-between gap-4 px-5 py-4 md:px-8 md:py-5">
+        <a href="#top" className="flex items-center gap-3 text-snow hover:text-snow">
+          <span className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] bg-gradient-to-br from-royal to-signal font-display text-[15px] font-extrabold text-ink-950">
+            {siteData.initials}
+          </span>
+          <span className="font-display text-base font-bold">{siteData.name}</span>
+        </a>
+
+        <div className="hidden items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-1 text-sm md:flex">
+          {navLinks.slice(0, 3).map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className={cn(
+                'rounded-full px-4 py-2.5 transition-colors',
+                activeSection === l.href.slice(1) ? 'bg-white/10 text-snow' : 'text-mist hover:text-snow',
+              )}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="hidden min-h-[44px] items-center rounded-full bg-snow px-5 text-sm font-semibold text-ink-950 transition-transform hover:scale-[1.03] hover:text-ink-950 md:inline-flex"
+          >
+            Let's talk
+          </a>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-snow md:hidden"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden px-5 md:hidden"
+          >
+            <div className="mb-4 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink-850">
+              {navLinks.map((l, i) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    'px-5 py-4',
+                    i < navLinks.length - 1 && 'border-b border-white/10',
+                    l.href === '#contact' ? 'font-semibold text-signal-light' : 'text-snow',
+                  )}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

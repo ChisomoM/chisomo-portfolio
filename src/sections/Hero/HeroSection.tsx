@@ -1,140 +1,137 @@
-import React from 'react';
-import { CVDownloadButton } from '../../components/domain';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import photo from '../../assets/chisomo.jpg';
 import { siteData } from '../../data/site';
+import { heroChips, rotatingWords } from '../../data/portfolio';
+
+function wavePath(seed: number, count: number, amp: number) {
+  let d = '';
+  for (let i = 0; i < count; i++) {
+    const y = 120 + i * 22;
+    const k = i * seed;
+    d += `M -80 ${y + 120} C 320 ${y - amp + k}, 760 ${y + amp - k}, 1520 ${y - 60} `;
+  }
+  return d;
+}
 
 export const HeroSection: React.FC = () => {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const reduce = useReducedMotion();
+  const [word, setWord] = useState(0);
+
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setWord((w) => (w + 1) % rotatingWords.length), 2600);
+    return () => clearInterval(t);
+  }, [reduce]);
+
+  // Pointer parallax (desktop only; touch devices never fire pointer moves without a press)
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 60, damping: 18 });
+  const sy = useSpring(my, { stiffness: 60, damping: 18 });
+  const waveX = useTransform(sx, (v) => v * -24);
+  const waveY = useTransform(sy, (v) => v * -16);
+  const photoX = useTransform(sx, (v) => v * 12);
+  const photoY = useTransform(sy, (v) => v * 10);
+  const photoR = useTransform(sx, (v) => v * 1.2);
+
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reduce || e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set(((e.clientX - r.left) / r.width) * 2 - 1);
+    my.set(((e.clientY - r.top) / r.height) * 2 - 1);
+  };
+  const onLeave = () => {
+    mx.set(0);
+    my.set(0);
   };
 
-  return (
-    <section id="home" className="min-h-screen flex items-center relative overflow-hidden">
+  const waves = useMemo(() => ({ a: wavePath(1.6, 18, 140), b: wavePath(-1.2, 14, 190) }), []);
 
-      <div 
-        className="absolute pointer-events-none z-0"
+  return (
+    <section aria-labelledby="hero-h" onPointerMove={onMove} onPointerLeave={onLeave} className="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
         style={{
-          bottom: '-50%',
-          right: '-50%',
-          width: '150%',
-          height: '150%',
-          background: 'radial-gradient(circle at center, rgba(59, 130, 246, 0.4) 0%, rgba(67, 56, 202, 0.2) 30%, transparent 70%)'
+          background:
+            'radial-gradient(1000px 600px at 78% 30%, rgba(45,91,255,0.32), transparent 70%), radial-gradient(700px 500px at 20% 110%, rgba(56,200,240,0.16), transparent 70%)',
         }}
       />
-      
-      {/* Additional subtle background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-blue-500/5 rounded-full blur-2xl" />
-        <div className="absolute bottom-1/2 right-1/3 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl" />
-      </div>
+      <motion.div aria-hidden="true" className="absolute -inset-10" style={{ x: waveX, y: waveY }}>
+        <div className="absolute inset-0 motion-safe:animate-drift">
+          <svg viewBox="0 0 1440 820" preserveAspectRatio="none" className="block h-full w-full">
+            <path d={waves.a} fill="none" stroke="#8FB4FF" strokeOpacity="0.16" strokeWidth="1" />
+            <path d={waves.b} fill="none" stroke="#38C8F0" strokeOpacity="0.22" strokeWidth="1" />
+          </svg>
+        </div>
+      </motion.div>
 
-      <div className="relative pt-20 pb-20 w-full z-10">
-        <div className="text-left space-y-8 max-w-6xl mx-auto px-8 lg:px-16">
-          {/* Welcome text */}
-          <div className="space-y-4">
-            <p className="text-blue-300  font-medium tracking-widest uppercase text-xs">
-              Welcome to my world ✨
-            </p>
-            <div className="space-y-2">
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
-                Hi, I'm{' '}
-                <span className="text-white">
-                  {siteData.name.split(' ')[0]}
-                </span>
-              </h1>
-              <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold">
-                <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                  {siteData.title.split('|')[0].trim()}
-                </span>
-              </h2>
-            </div>
+      <div className="relative z-10 mx-auto flex max-w-page flex-wrap items-center gap-10 px-5 pb-16 pt-28 md:gap-14 md:px-8 md:pb-24 md:pt-40">
+        <div className="flex min-w-0 flex-[999_1_300px] flex-col gap-6 md:gap-[26px]">
+          <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-[13px] font-medium text-mist">
+            <span className="h-2 w-2 rounded-full bg-signal motion-safe:animate-soft-pulse" />
+            {siteData.title}
           </div>
 
-          {/* Bio */}
-          <p className="text-base md:text-lg text-slate-400 max-w-2xl leading-relaxed">
-            {siteData.profile}...
+          <h1 id="hero-h" className="m-0 font-display text-[clamp(40px,5.6vw,76px)] font-bold leading-[1.04] tracking-[-0.025em]">
+            I build{' '}
+            <span className="relative inline-block text-signal">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={rotatingWords[word]}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.35 }}
+                  className="inline-block"
+                >
+                  {rotatingWords[word]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            <br />
+            and lead the teams behind them.
+          </h1>
+
+          <p className="m-0 max-w-[34em] text-[17px] text-mist md:text-[19px]">
+            {siteData.profile} Currently Team Lead at GeePay.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            {/* <Button
-              size="lg"
-              variant="primary"
-              onClick={() => scrollToSection('projects')}
-              className="group bg-white text-slate-900 hover:bg-slate-100 rounded-full px-8 py-3 font-semibold text-base shadow-lg border-none w-fit"
-            >
-              <span>My Projects</span>
-              <svg
-                className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </Button> */}
-            <CVDownloadButton
-              cvPath={siteData.cvPath}
-              variant="outline"
-              size="lg"
-              showFileSize={true}
-              className="border border-slate-500 text-slate-300 hover:bg-slate-500 hover:text-white rounded-full px-8 py-3 font-semibold text-base transition-all duration-300 w-fit"
-            />
-          </div>
+          <ul aria-label="What I do" className="m-0 flex list-none flex-wrap gap-2.5 p-0">
+            {heroChips.map((c) => (
+              <li key={c} className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm text-[#E3E8FA]">
+                {c}
+              </li>
+            ))}
+          </ul>
 
-          {/* Social Links */}
-          <div className="flex space-x-4 pt-6">
+          <div className="flex flex-wrap gap-3 pt-1.5">
             <a
-              href={siteData.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
-              aria-label="GitHub"
+              href="#contact"
+              className="group inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-gradient-to-br from-royal to-signal px-7 font-bold text-ink-950 transition-transform hover:scale-[1.03] hover:text-ink-950"
             >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-              </svg>
+              Contact me
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href={siteData.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-14 h-14 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
-              aria-label="LinkedIn"
+              href="#projects"
+              className="inline-flex min-h-[52px] items-center rounded-full border border-white/30 px-6 font-medium text-snow transition-colors hover:border-signal hover:text-snow"
             >
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </a>
-            <a
-              href={`mailto:${siteData.email}`}
-              className="w-14 h-14 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
-              aria-label="Email"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 7.89a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
+              See my projects
             </a>
           </div>
         </div>
-        {/* Scroll indicator - positioned at bottom center */}
-        <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <button
-            onClick={() => scrollToSection('about')}
-            className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
-            aria-label="Scroll to about section"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </button>
+
+        <div className="flex min-w-0 flex-[1_1_280px] justify-center">
+          <motion.div className="relative w-full max-w-[320px] md:max-w-[420px]" style={{ x: photoX, y: photoY, rotate: photoR }}>
+            <div aria-hidden="true" className="absolute -inset-3.5 rounded-[34px] border border-signal/35" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-ink-800 shadow-[0_40px_120px_rgba(20,60,200,0.45)]">
+              <img src={photo} alt={`Portrait of ${siteData.name}`} className="block h-full w-full object-cover object-[center_18%]" />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink-950/85 to-transparent" />
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

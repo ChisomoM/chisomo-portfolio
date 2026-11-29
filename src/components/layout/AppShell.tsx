@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Header } from './Header';
 import { Footer } from './Footer';
 
@@ -6,39 +6,31 @@ export interface AppShellProps {
   children: React.ReactNode;
 }
 
+const SECTIONS = ['help', 'projects', 'leadership', 'contact'];
+
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'services', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 100; // Offset for header
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (
-            scrollPosition >= offsetTop &&
-            scrollPosition < offsetTop + offsetHeight
-          ) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveSection(e.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-white">
+    <div id="top" className="min-h-screen overflow-x-hidden bg-ink-950 font-body text-snow antialiased">
       <Header activeSection={activeSection} />
-      <main className="pt-16">
-        {children}
-      </main>
+      <main>{children}</main>
       <Footer />
     </div>
   );

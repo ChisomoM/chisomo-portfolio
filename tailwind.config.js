@@ -32,10 +32,19 @@ export default {
           muted: 'var(--color-text-muted)',
         },
         border: 'var(--color-border)',
-      },
-      fontFamily: {
-        sans: ['var(--font-family-sans)'],
-        mono: ['var(--font-family-mono)'],
+        ink: {
+          950: '#030A24',
+          900: '#050E2E',
+          850: '#071338',
+          800: '#0A1640',
+          700: '#0B1A4F',
+        },
+        signal: { DEFAULT: '#38C8F0', light: '#6FD8F5', pale: '#9FE4F8' },
+        royal: '#2D5BFF',
+        snow: '#F2F5FF',
+        mist: '#C3CCEA',
+        haze: '#A9B4D6',
+        dim: '#7F8BB3',
       },
       boxShadow: {
         'glow': 'var(--shadow-glow)',
@@ -54,6 +63,33 @@ export default {
       },
       maxWidth: {
         'container': 'var(--container-max-width)',
+        'page': '1240px',
+      },
+      // Portfolio redesign tokens
+      fontFamily: {
+        sans: ['var(--font-family-sans)'],
+        mono: ['var(--font-family-mono)'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+      },
+      keyframes: {
+        drift: {
+          from: { transform: 'translate3d(0,0,0)' },
+          to: { transform: 'translate3d(-60px,18px,0)' },
+        },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        'soft-pulse': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.35' },
+        },
+      },
+      animation: {
+        drift: 'drift 16s ease-in-out infinite alternate',
+        marquee: 'marquee 38s linear infinite',
+        'soft-pulse': 'soft-pulse 2s ease-in-out infinite',
       },
     },
   },
