@@ -67,3 +67,16 @@ export default tseslint.config([
   },
 ])
 ```
+
+## Contact form (email)
+
+The contact form posts to `api/contact.ts`, a Vercel Function that emails you through [Resend](https://resend.com).
+
+1. Create a free Resend account with the email address that should receive messages.
+2. Create an API key in Resend.
+3. In Vercel → Project → Settings → Environment Variables, add `RESEND_API_KEY` (and optionally `CONTACT_TO_EMAIL`). Never prefix these with `VITE_`.
+4. Redeploy. Run `vercel dev` instead of `pnpm dev` to test the form locally.
+
+## Motion
+
+Reusable animation pieces live in `src/motion/` (tokens, `Reveal`, `Stagger`, `Magnetic`, `Tilt`, `CountUp`, Lenis smooth scroll, intro). Page transitions use the View Transitions API through React Router's `viewTransition` links; the CSS is at the bottom of `src/index.css`. Everything respects `prefers-reduced-motion`.

@@ -67,6 +67,8 @@ export interface Project {
   role: string;
   points: string[];
   stack: string[];
+  /** Optional screenshots for the case-study page, e.g. ['/projects/gateway-1.webp'] in /public. */
+  images?: string[];
 }
 
 export const projectFilters: ('All' | ProjectCategory)[] = ['All', 'Fintech', 'GovTech', 'SaaS & AI', 'Startup'];
@@ -209,10 +211,3 @@ export const jobs = [
 ];
 
 export const contactNeeds = ['A system for my business', 'A mobile or web app', 'Payments integration', 'Technical leadership', 'Something else'];
-
-export const navLinks = [
-  { href: '#help', label: 'Services' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#leadership', label: 'Leadership' },
-  { href: '#contact', label: 'Contact' },
-];

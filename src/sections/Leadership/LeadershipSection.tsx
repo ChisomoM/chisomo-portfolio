@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, Plus } from 'lucide-react';
 import { leadershipStats, principles } from '../../data/portfolio';
 import { cn } from '../../lib/utils';
+import { CountUp, Reveal, Stagger, StaggerItem } from '../../motion';
 import { Eyebrow, Page } from '../shared';
 
 export const LeadershipSection: React.FC = () => {
@@ -10,30 +11,30 @@ export const LeadershipSection: React.FC = () => {
 
   return (
     <Page id="leadership" aria-labelledby="leadership-h" className="scroll-mt-20 py-12 md:py-[72px]">
-      <div className="flex flex-wrap gap-10 rounded-[22px] border border-white/15 bg-[linear-gradient(150deg,#0A1A52_0%,#050E2E_60%)] p-6 md:gap-14 md:rounded-[32px] md:p-14">
-        <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-5">
-          <Eyebrow className="mb-0">Tech leadership</Eyebrow>
-          <h2 id="leadership-h" className="m-0 font-display text-[clamp(30px,3.6vw,46px)] font-bold leading-[1.1] tracking-[-0.02em]">
+      <Reveal className="flex flex-wrap gap-10 rounded-[22px] border border-white/15 bg-[linear-gradient(150deg,#0A1A52_0%,#050E2E_60%)] p-6 md:gap-14 md:rounded-[32px] md:p-14">
+        <Stagger className="flex min-w-0 flex-[1_1_280px] flex-col gap-5">
+          <StaggerItem><Eyebrow className="mb-0">Tech leadership</Eyebrow></StaggerItem>
+          <StaggerItem><h2 id="leadership-h" className="m-0 font-display text-[clamp(30px,3.6vw,46px)] font-bold leading-[1.1] tracking-[-0.02em]">
             I lead the team and stay close to the code.
-          </h2>
-          <p className="m-0 text-[17px] text-mist">
+          </h2></StaggerItem>
+          <StaggerItem><p className="m-0 text-[17px] text-mist">
             Good leadership in a small tech company means translating what the business needs into work engineers can own, then making sure it ships and stays up.
-          </p>
-          <div className="grid grid-cols-2 gap-4 pt-3">
+          </p></StaggerItem>
+          <StaggerItem className="grid grid-cols-2 gap-4 pt-3">
             {leadershipStats.map((s) => (
               <div key={s.label} className="rounded-[18px] bg-white/5 p-5">
-                <div className="font-display text-[44px] font-bold leading-none text-signal">{s.value}</div>
+                <CountUp value={s.value} className="block font-display text-[44px] font-bold leading-none text-signal" />
                 <div className="mt-1.5 text-sm text-haze">{s.label}</div>
               </div>
             ))}
-          </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
 
-        <div className="flex min-w-0 flex-[999_1_300px] flex-col gap-2.5">
+        <Stagger delay={0.15} className="flex min-w-0 flex-[999_1_300px] flex-col gap-2.5">
           {principles.map((p, i) => {
             const isOpen = open === i;
             return (
-              <div
+              <StaggerItem
                 key={p.title}
                 className={cn(
                   'rounded-[18px] border transition-colors',
@@ -67,11 +68,11 @@ export const LeadershipSection: React.FC = () => {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
-      </div>
+        </Stagger>
+      </Reveal>
     </Page>
   );
 };
